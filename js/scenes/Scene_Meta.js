@@ -29,8 +29,8 @@ function Scene_Meta(){
     // RECURSIVE SCREEN
 	var renderTexturePoolIndex = 0;
 	var renderTexturePool = [
-		new PIXI.RenderTexture(Game.renderer, Game.width, Game.height),
-		new PIXI.RenderTexture(Game.renderer, Game.width, Game.height)
+		new PIXI.RenderTexture(Game.renderer, Game.width, Game.height, 0, Game.resolution),
+		new PIXI.RenderTexture(Game.renderer, Game.width, Game.height, 0, Game.resolution)
 	];
 	self.stream = new PIXI.Sprite();
 	self.stream.x = Game.width/2;

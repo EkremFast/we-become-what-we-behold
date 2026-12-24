@@ -35,7 +35,12 @@ PokiSDK.gameLoadingStart();
 Game.init = function(HACK){
 
 	// Set up PIXI
-	Game.renderer = new PIXI.WebGLRenderer(Game.width, Game.height);
+	// Draw at the screen's real pixel size (up to 2x, i.e. 1080p, to stay fast), so scaling up isn't blurry.
+	// The global one covers text & render textures, like the photos on the TV.
+	var screenPixels = Math.max(screen.width, screen.height) * (window.devicePixelRatio || 1);
+	Game.resolution = Math.min(2, Math.max(1, Math.ceil(screenPixels/Game.width)));
+	PIXI.RESOLUTION = Game.resolution;
+	Game.renderer = new PIXI.WebGLRenderer(Game.width, Game.height, {resolution: Game.resolution});
 	document.querySelector("#stage").appendChild(Game.renderer.view);
 	Game.stage = new PIXI.Container();
 	Game.stage.interactive = true;

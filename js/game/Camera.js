@@ -157,8 +157,8 @@ function Camera(scene, options){
 	// Get texture!
 	var renderTexturePoolIndex = 0;
 	var renderTexturePool = [
-		new PIXI.RenderTexture(Game.renderer, self.width, self.height),
-		new PIXI.RenderTexture(Game.renderer, self.width, self.height)
+		new PIXI.RenderTexture(Game.renderer, self.width, self.height, 0, Game.resolution*2),
+		new PIXI.RenderTexture(Game.renderer, self.width, self.height, 0, Game.resolution*2)
 	];
 	self.getTexture = function(){
 
@@ -174,7 +174,7 @@ function Camera(scene, options){
 	    matrix.translate(-sx,-sy);
 
 	    var renderTexture = renderTexturePool[renderTexturePoolIndex];
-	    renderTexture.render(scene.world.graphics, matrix); // TO DO: higher rez
+	    renderTexture.render(scene.world.graphics, matrix);
 	    renderTexturePoolIndex = (renderTexturePoolIndex+1)%renderTexturePool.length;
 
 	    // Return texture!
